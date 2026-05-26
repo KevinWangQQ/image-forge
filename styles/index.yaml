@@ -303,6 +303,18 @@ signature_styles:
     requires_reference_image: false
     special_note: "奶油纸日记页+镂空白边+和纸胶带+松散墨线+软水彩晕染。适合人物+宠物贴纸、团队成员系列。source: @rainachan"
 
+  - id: journal-spread
+    file: journal-spread.yaml
+    category: illustration
+    aliases: [手帐摊开页, 手帐日记页, 手账日记页, 手帐拼贴, journal spread, journal page, scrapbook spread, bullet journal, flat-lay journal, 日记摊开页, 手帐 flat-lay]
+    aspect_ratio: "3:4"
+    preferred_backend: gpt-image-2
+    tags: [journal, scrapbook, flat-lay, handwritten, washi-tape, polaroid, lifestyle, paper]
+    use_case_affinity: [social-media-post, poster-flyer, document-publication]
+    avoid_for: [ecommerce-main-image, profile-avatar]
+    requires_reference_image: false
+    special_note: "俯视摊开式整页手帐 flat-lay：胶带/拍立得/便签/手写/涂鸦层层叠叠。无主角，适合日记打卡/旅行回顾/周报/纪念卡。三档配色：warm-kraft / morandi-soft / night-reader。和 journal-sticker 互补（那个是单张角色贴纸）。source: @xiaok"
+
   - id: needle-felt-chibi
     file: needle-felt-chibi.yaml
     category: illustration
