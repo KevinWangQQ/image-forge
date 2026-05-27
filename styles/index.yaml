@@ -324,6 +324,30 @@ signature_styles:
     use_case_affinity: [social-media-post, profile-avatar, poster-flyer]
     requires_reference_image: false
     special_note: "支持两种用法：(1) 有参考图 → Path E，把照片改成蜡笔画；(2) 无参考图 → Path S，直接生成蜡笔风插画。白纸背景 + 明亮蜡笔色 + 幼稚感线条。source: @mdmadeit"
+
+  - id: crayon-doodle-poster
+    file: crayon-doodle-poster.yaml
+    category: illustration
+    aliases: [蜡笔涂鸦海报, 蜡笔海报, 涂鸦海报, 孩子画的海报, maximalist crayon, crayon poster, doodle poster, kid drawn poster, scribble poster, 发泄海报, 狂野涂鸦, 手画海报风]
+    aspect_ratio: "1:1"
+    preferred_backend: gemini  # CRS gpt-image-2 edit 路径有 524 硬墙，Gemini fallback 更稳 (~12s)
+    tags: [crayon, maximalist, poster, childlike, scribbly, emotional, single-scene]
+    use_case_affinity: [social-media-post, poster-flyer, profile-avatar]
+    requires_reference_image: optional  # 有参考图 → edit；无参考图 → 纯生
+    avoid_for: [ecommerce-main-image, product-marketing, document-publication]
+    input_variables:
+      required: ["[character_desc]"]
+      optional: ["[mascot_desc]", "[bg_text_list]", "[catchphrase]", "[palette_hint]"]
+    special_note: |
+      单场景 maximalist 蜡笔+彩铅海报风：巨型 chibi 人物中心 + 巨型吉祥物/mascot 填背景 + 所有角落填满涂鸦（闪电/云/星星/手写拟声词）。
+      ⚠️ 与同家族区分：
+        * crayon-kid                 = 干净白纸 + 单位儿童画（本风格：饱和叠层）
+        * sketchbook-watercolor-diary = 网格纸日记 + 水彩平静记录（本风格：单场景情绪宣泄）
+        * travel-journal-scrapbook   = 牛皮纸拼贴 + 多拍立得 + washi 胶带
+        * crayon-doodle-poster (this)= 单场景野生蜡笔海报，无纸格、无水彩、无 ink-pen
+      重点参数：CRITICAL POSE 必须在 prompt 里明说（表情/手势/动作），否则模型会回退 chibi 默认站姿。multi-ref 输入 + high quality 必设 `timeoutMs=300000`。
+      source: 2026-05-25 Austin Hook'em Horns 事故 提炼（v1 过干净 → v2-rougher 锁死 wobbly outline / scribble fill / shaky 手写字）
+
   - id: photo-doodle
     file: photo-doodle.yaml
     category: illustration
